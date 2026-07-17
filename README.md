@@ -87,6 +87,8 @@ Project/
 
 ---
 
+<img width="1599" height="973" alt="image" src="https://github.com/user-attachments/assets/75681df6-9522-47e2-ad30-56dc760399ee" />
+
 ## 📱 Supported SMS Commands
 
 ### Update Display
@@ -161,6 +163,7 @@ Example:
 ## 👨‍💻 Developed By
 
 **Dasari Sairam**
+
 Electronics and Communication Engineering
 
 ---
