@@ -1,91 +1,90 @@
 #include "types.h"
-
 #include <LPC21xx.H>
-
 #include <string.h>
 
-
 #include "delay.h"
-
 #include "defines.h"
-
 #include "sipo_74hc164.h"
-
 #include "dot_mat_def.h"
+#include "dotmatrix.h"
 
-#include"dotmatrix.h"
+extern u8 sms_flag;   // Flag set when a new SMS is received
 
-extern u8 sms_flag;
-
-/** fonts array *are connected to P0.0 to P0.6*/
-
+/** 
+ * Font array is connected to P0.0 to P0.6
+ */
 
 void Init_dm_rows(void)
 {
-	Init_SIPO_74HC164();
-	WRITEBYTE(IODIR0,ROWS,0xFF);
+    // Initialize all 74HC164 Shift Registers
+    Init_SIPO_74HC164();
 
+    // Configure dot matrix row pins as output
+    WRITEBYTE(IODIR0, ROWS, 0xFF);
 }
-void display_str(u8 *str,u32 delay)
 
+void display_str(u8 *str, u32 delay)
 {
+    u8 i;
+    u32 d;
 
-	u8 i;
+    // Repeat the display for the specified delay time
+    for(d = 0; d < delay; d++)
+    {
+        // Scan all 8 rows of the dot matrix
+        for(i = 0; i < 8; i++)
+        {
+            // Stop displaying if a new SMS has arrived
+            if(sms_flag == 1)
+                break;
 
-	u32 d;
+            // Turn OFF all rows before updating columns
+            WRITEBYTE(IOPIN0, ROWS, 0x00);
 
-	
+            // Send font data of four characters
+            // to four cascaded 74HC164 shift registers
+            SIPO_74HC164_1(font[str[0] - 32][i]);
+            SIPO_74HC164_2(font[str[1] - 32][i]);
+            SIPO_74HC164_3(font[str[2] - 32][i]);
+            SIPO_74HC164_4(font[str[3] - 32][i]);
 
-	for(d=0;d<delay;d++)
+            // Enable the current row
+            WRITEBYTE(IOPIN0, ROWS, (1 << i));
 
-	{
-
-		for(i=0;i<8;i++)
-
-		{
-			if(sms_flag==1)
-	              break;
-			WRITEBYTE(IOPIN0,ROWS,0x00);
-
-			SIPO_74HC164_1(font[str[0]-32][i]);
-
-			SIPO_74HC164_2(font[str[1]-32][i]);
-
-			SIPO_74HC164_3(font[str[2]-32][i]);
-
-			SIPO_74HC164_4(font[str[3]-32][i]);
-
-			WRITEBYTE(IOPIN0,ROWS,(1<<i));
-
-			delay_us(40);
-
-		}
-
-	}	
-
+            // Small delay for persistence of vision
+            delay_us(40);
+        }
+    }
 }
-void Display(u8*ptr,u32 num)
+
+void Display(u8 *ptr, u32 num)
 {
-   s32 j;
- 	u32 len;
-	len=mystrlen(ptr);
-    for(j=0;j<len-3;j++)
-	{
-	   if(sms_flag==1)
-	      break;
+    s32 j;
+    u32 len;
 
-	   display_str(ptr+j,500);
-	  } 
+    // Find the length of the string
+    len = mystrlen(ptr);
 
+    // Display four characters at a time to create scrolling effect
+    for(j = 0; j < len - 3; j++)
+    {
+        // Stop scrolling if a new SMS has arrived
+        if(sms_flag == 1)
+            break;
 
+        // Display current 4-character window
+        display_str(ptr + j, 500);
+    }
 }
-u32 mystrlen(u8 * str)
+
+u32 mystrlen(u8 *str)
 {
-  u32 i,cnt=0;
-	for(i=0;str[i]!='\0';i++)
-	       	 cnt++;
-	return cnt;
+    u32 i, cnt = 0;
+
+    // Count characters until NULL terminator
+    for(i = 0; str[i] != '\0'; i++)
+        cnt++;
+
+    // Return total string length
+    return cnt;
 }
-
-
-
