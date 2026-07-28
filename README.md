@@ -24,7 +24,7 @@ The project is developed using the LPC2148 ARM7 microcontroller, GSM module, EEP
 ---
 ## Block Diagram
 
-<img width="1448" height="1086" alt="image" src="https://github.com/user-attachments/assets/7c228ea3-7a29-4bc6-8e19-5e8943e2fb86" />
+<img width="1537" height="1023" alt="image" src="https://github.com/user-attachments/assets/ad56b41f-c448-4808-bbcd-08431098c7d0" />
 
 ---
 ## 🛠 Hardware Requirements
