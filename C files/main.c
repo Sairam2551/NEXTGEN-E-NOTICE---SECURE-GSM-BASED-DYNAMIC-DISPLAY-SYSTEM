@@ -50,11 +50,11 @@ int main(void)
     {
         index = 0;                             // Reset UART receive index
 
-        memset(rx_buf, '\0', 512);             // Clear UART receive buffer
+        memset(rx_buf, '\0', 300);             // Clear UART receive buffer
 
         do
         {
-            Display(stored_msg, 500);          // Continuously display stored message
+            Display(stored_msg, 400);          // Continuously display stored message
         }
         while(sms_flag == 0);                  // Continue until a new SMS arrives
 
