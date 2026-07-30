@@ -5,7 +5,7 @@
 #include "delay.h"         
 #include "fun.h"           
 
-u8 rx_buf[400],new_var;    // UART receive buffer and interrupt identification register value
+u8 rx_buf[300],new_var;    // UART receive buffer and interrupt identification register value
 u32 index;                 // Index for storing received UART data
 u8 sms_flag=0,t_flag,ch;   // sms_flag: New SMS flag, t_flag: Transmission complete flag, ch: Received character
 
