@@ -14,7 +14,7 @@ void gsm_init(void)
   //while(strstr((char*)rx_buf,"+PBREADY")==0);   // Wait until GSM module is ready (optional)
 
    		index=0;                         // Reset receive buffer index
-   		memset(rx_buf,'\0',512);         // Clear receive buffer
+   		memset(rx_buf,'\0',300);         // Clear receive buffer
    		UART0_Str("AT\r\n");            // Send AT command to check GSM communication
   	 	//while(index<3);                 // Wait for response (commented)
    		delay_s(2);                     // Wait for GSM response
@@ -23,7 +23,7 @@ void gsm_init(void)
 
    		if(strstr((char*)rx_buf,"OK"))  // Check whether GSM replied with "OK"
    		{
-	  		index=0;memset(rx_buf,'\0',512); // Reset index and clear buffer
+	  		index=0;memset(rx_buf,'\0',300); // Reset index and clear buffer
 	  		UART0_Str("ATE0\r\n");           // Disable command echo
 
    	  		while(index<3);                 // Wait for response
@@ -37,7 +37,7 @@ void gsm_init(void)
 	  		if(strstr((s8*)rx_buf,"OK"))    // Check response
 	  		{
 
-	  			index=0;memset(rx_buf,'\0',512); // Reset buffer
+	  			index=0;memset(rx_buf,'\0',300); // Reset buffer
 	  			UART0_Str("AT+CMGF=1\r\n");      // Set SMS text mode
 
    	  		//	while(index<3);              // Wait for response (commented)
@@ -50,7 +50,7 @@ void gsm_init(void)
 
 				if(strstr((s8*)rx_buf,"OK")) // Check response
 				{
-			      	index=0;memset(rx_buf,'\0',512); // Reset buffer
+			      	index=0;memset(rx_buf,'\0',300); // Reset buffer
 
 	  				UART0_Str("AT+CNMI=2,1,0,0,0\r\n"); // Enable new SMS indication
 
@@ -83,7 +83,7 @@ void gsm_init(void)
 // Function to send an SMS
 void send_sms(u8 *num, u8 *info,u8 *msg)
 {
-            index=0;memset(rx_buf,'\0',512); // Reset index and clear buffer
+            index=0;memset(rx_buf,'\0',300); // Reset index and clear buffer
 
 	  		UART0_Str("AT+CMGS=\"");        // Send SMS command
 
@@ -122,7 +122,7 @@ void send_sms(u8 *num, u8 *info,u8 *msg)
 // Function to delete SMS from SIM memory
 void delete_sms(void)
 {
-    index=0;memset(rx_buf,0,512);    // Reset index and clear buffer
+    index=0;memset(rx_buf,0,300);    // Reset index and clear buffer
 
     UART0_Str("AT+CMGD=1\r\n");      // Delete SMS stored at location 1
 
@@ -139,7 +139,7 @@ void Read_sms(u8 *sms)
 
    index=0;                          // Reset receive index
 
-   memset(rx_buf,'\0',512);          // Clear receive buffer
+   memset(rx_buf,'\0',300);          // Clear receive buffer
 
    UART0_Str("AT+CMGR=1\r\n");       // Read SMS from location 1
 
